@@ -1,0 +1,18 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: unzip wakfu-mod.zip
+      - run: chmod +x gradlew && ./gradlew build
+        working-directory: wakfu
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wakfu-mod-jar
+          path: wakfu/build/libs/*.jar
